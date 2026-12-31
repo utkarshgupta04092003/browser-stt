@@ -2,6 +2,8 @@
 
 Open-source speech-to-text that runs in the browser. It transcribes audio files and live microphone input on the user's device. The audio is not sent to a server.
 
+**[Try the live demo](https://browser-stt.vercel.app)**
+
 - `@browser-stt/core`: audio, microphone, state and errors
 - `@browser-stt/tinyasr`: the TinyASR engine as WebAssembly, and its model files
 - `@browser-stt/react`: a hook and a voice input component

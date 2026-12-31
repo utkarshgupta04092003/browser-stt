@@ -128,3 +128,7 @@ export function sampleCounter(): SpeechProvider {
 ```
 
 A real provider also reports download progress, sends `partial` and `commit` events through `onEvent`, and reports a failure in the middle of a live session through `onError`.
+
+## Demo deployment
+
+A push to `main` builds the playground and deploys it to [browser-stt.vercel.app](https://browser-stt.vercel.app). The build settings are in `vercel.json`.

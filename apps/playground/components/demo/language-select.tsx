@@ -1,7 +1,5 @@
 import { formatMegabytes } from "../../lib/format";
-import { models } from "../../lib/models";
-
-const languageNames = new Intl.DisplayNames("en", { type: "language" });
+import { languageNames, models } from "../../lib/models";
 
 interface LanguageSelectProps {
   language: string;

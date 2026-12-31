@@ -1,13 +1,18 @@
 import type { LoadProgress } from "@browser-stt/core";
 import type { SpeechToTextStatus } from "@browser-stt/react";
 import { Trash2 } from "lucide-react";
+import { useId } from "react";
 import { formatMegabytes } from "../../lib/format";
+import { languageNames } from "../../lib/models";
 import { Button } from "../button";
+
+const languageList = new Intl.ListFormat("en");
 
 interface ModelControlsProps {
   status: SpeechToTextStatus;
   cached: boolean | null;
   downloadBytes: number;
+  languages: readonly string[];
   progress: LoadProgress | null;
   onLoad: () => void;
   onCancel: () => void;
@@ -18,6 +23,7 @@ export function ModelControls({
   status,
   cached,
   downloadBytes,
+  languages,
   progress,
   onLoad,
   onCancel,
@@ -27,6 +33,8 @@ export function ModelControls({
   const loadable = status === "idle" && cached !== null;
   const deletable = cached && (status === "idle" || status === "ready");
   const loadLabel = cached ? "Load model" : "Download model";
+  const sharedModel = languages.length > 1;
+  const deleteNoteId = useId();
 
   return (
     <div className="flex flex-col gap-3">
@@ -42,12 +50,24 @@ export function ModelControls({
           </span>
         )}
         {deletable && (
-          <Button onClick={onDelete}>
+          <Button
+            onClick={onDelete}
+            describedBy={sharedModel ? deleteNoteId : undefined}
+          >
             <Trash2 aria-hidden size={16} />
-            Delete cached model
+            {sharedModel ? "Delete shared model" : "Delete cached model"}
           </Button>
         )}
       </div>
+      {deletable && sharedModel && (
+        <p id={deleteNoteId} className="text-sm text-muted">
+          Deleting this model removes offline access for{" "}
+          {languageList.format(
+            languages.map((code) => languageNames.of(code) ?? code),
+          )}
+          .
+        </p>
+      )}
       {progress?.phase === "downloading" && (
         <DownloadProgress
           loadedBytes={progress.loadedBytes}

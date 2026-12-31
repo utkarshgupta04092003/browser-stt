@@ -13,6 +13,7 @@ interface ButtonProps {
   disabled?: boolean;
   pressed?: boolean;
   primary?: boolean;
+  describedBy?: string;
 }
 
 export function Button({
@@ -21,11 +22,13 @@ export function Button({
   disabled = false,
   pressed,
   primary = false,
+  describedBy,
 }: ButtonProps) {
   return (
     <button
       type="button"
       aria-disabled={disabled}
+      aria-describedby={describedBy}
       aria-pressed={pressed}
       onClick={({ detail }) => {
         if (!disabled && detail <= 1) onClick();

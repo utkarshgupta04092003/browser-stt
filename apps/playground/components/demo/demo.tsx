@@ -93,6 +93,7 @@ export function Demo() {
             status={status}
             cached={cached}
             downloadBytes={model.downloadBytes}
+            languages={model.languages}
             progress={mic.progress}
             onLoad={mic.initialize}
             onCancel={mic.stop}

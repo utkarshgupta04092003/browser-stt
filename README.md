@@ -23,8 +23,6 @@ A hosted speech API needs a backend or a key, a network connection, and the user
 
 ## Installation
 
-The packages are not on npm yet. Once version 0.1.0 is released:
-
 ```sh
 npm install @browser-stt/core @browser-stt/tinyasr
 npm install @browser-stt/react # React apps only

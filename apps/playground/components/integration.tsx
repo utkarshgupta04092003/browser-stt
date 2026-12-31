@@ -45,9 +45,10 @@ async function readExample({ label, file, note }: (typeof examples)[number]) {
 export async function Integration() {
   return (
     <Section id="integration" title="Integration">
-      <p className="max-w-prose border-l-2 border-control pl-4">
-        The packages are not on npm yet, so installing them does not work today.
-      </p>
+      <CodeBlock
+        label="Install command"
+        code="npm install @browser-stt/core @browser-stt/tinyasr @browser-stt/react"
+      />
       <CodeExamples examples={await Promise.all(examples.map(readExample))} />
       <div className="flex flex-col gap-3">
         <h3 className="font-semibold">Vite</h3>

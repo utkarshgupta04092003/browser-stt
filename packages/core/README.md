@@ -2,12 +2,21 @@
 
 Speech-to-text that runs in the browser. Core handles audio, the microphone, state and errors; a provider supplies the model.
 
+## Installation
+
+```sh
+npm install @browser-stt/core @browser-stt/tinyasr
+```
+
 ## Usage
+
+`file` is a `File`, for example from an `<input type="file">`.
 
 ```ts
 import { createBrowserSTT } from "@browser-stt/core";
+import { tinyASR } from "@browser-stt/tinyasr";
 
-const ai = createBrowserSTT({ speech: provider });
+const ai = createBrowserSTT({ speech: tinyASR() });
 
 await ai.speech.initialize({ onProgress: console.log });
 

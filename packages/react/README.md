@@ -2,16 +2,23 @@
 
 React bindings for `@browser-stt/core`: a speech-to-text hook and a small voice input component. The provider must support live recording.
 
+## Installation
+
+```sh
+npm install @browser-stt/core @browser-stt/tinyasr @browser-stt/react
+```
+
 ## Usage
 
-Create `ai` once, at module scope of a client module:
+Create `ai` once, at module scope of a client module, `ai.ts`:
 
 ```ts
 "use client";
 
 import { createBrowserSTT } from "@browser-stt/core";
+import { tinyASR } from "@browser-stt/tinyasr";
 
-export const ai = createBrowserSTT({ speech: provider });
+export const ai = createBrowserSTT({ speech: tinyASR() });
 ```
 
 With the hook:

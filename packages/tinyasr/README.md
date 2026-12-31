@@ -2,7 +2,15 @@
 
 Speech-to-text provider for `@browser-stt/core`. It runs TinyASR as WebAssembly in a Web Worker, with file and live transcription.
 
+## Installation
+
+```sh
+npm install @browser-stt/core @browser-stt/tinyasr
+```
+
 ## Usage
+
+`file` is a `File`, for example from an `<input type="file">`.
 
 ```ts
 import { createBrowserSTT } from "@browser-stt/core";
@@ -25,7 +33,7 @@ await ai.dispose();
 
 - `language`: the language used when a call names none. It also picks the model when `model` is omitted.
 - `model`: a built-in model id or a custom model. Default: the first built-in model that offers `language`, or English.
-- `baseUrl`: where to load the built-in model files and the VAD from, instead of Hugging Face. It may be relative, such as `/models`. See `docs/model-management.md` in the repository.
+- `baseUrl`: where to load the built-in model files and the VAD from, instead of Hugging Face. It may be relative, such as `/models`. See [model management](https://github.com/utkarshgupta04092003/browser-stt/blob/main/docs/model-management.md).
 
 ## Models
 
@@ -127,7 +135,7 @@ The only network use is model downloads plus the package's own worker and WebAss
 
 ## Integration tests
 
-They need built packages, an installed Chrome and network access.
+Run these from a checkout of the repository. They need built packages, an installed Chrome and network access.
 
 ```sh
 pnpm build

@@ -35,6 +35,16 @@ export function ModelControls({
   const loadLabel = cached ? "Load model" : "Download model";
   const sharedModel = languages.length > 1;
   const deleteNoteId = useId();
+  const affectedLanguages = deletable
+    ? languageList.format(
+        languages.map((code) => languageNames.of(code) ?? code),
+      )
+    : "";
+
+  const confirmDelete = () => {
+    const message = `Delete this cached model?\n\nYou'll need to download it again to use ${affectedLanguages} offline.`;
+    if (window.confirm(message)) onDelete();
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -51,7 +61,7 @@ export function ModelControls({
         )}
         {deletable && (
           <Button
-            onClick={onDelete}
+            onClick={confirmDelete}
             describedBy={sharedModel ? deleteNoteId : undefined}
           >
             <Trash2 aria-hidden size={16} />
@@ -61,11 +71,7 @@ export function ModelControls({
       </div>
       {deletable && sharedModel && (
         <p id={deleteNoteId} className="text-sm text-muted">
-          Deleting this model removes offline access for{" "}
-          {languageList.format(
-            languages.map((code) => languageNames.of(code) ?? code),
-          )}
-          .
+          Deleting this model removes offline access for {affectedLanguages}.
         </p>
       )}
       {progress?.phase === "downloading" && (

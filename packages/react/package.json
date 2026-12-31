@@ -1,0 +1,57 @@
+{
+  "name": "@browser-stt/react",
+  "version": "0.1.0",
+  "description": "React hook and voice input component for browser-stt, offline speech-to-text in the browser.",
+  "keywords": [
+    "speech-to-text",
+    "speech-recognition",
+    "stt",
+    "asr",
+    "transcription",
+    "offline",
+    "browser",
+    "webassembly",
+    "tinyasr",
+    "react"
+  ],
+  "license": "Apache-2.0",
+  "author": "Utkarsh Gupta",
+  "homepage": "https://github.com/utkarshgupta04092003/browser-stt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utkarshgupta04092003/browser-stt.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/utkarshgupta04092003/browser-stt/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@browser-stt/core": "workspace:^",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@browser-stt/core": "workspace:^",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,1245 @@
+{
+  "browserVersion": "159.0.8154.113",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "crossOriginIsolated": false,
+  "sharedArrayBuffer": "undefined",
+  "model": {
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-ru-uk.tzf.gz",
+    "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+    "compressedBytes": 33400935,
+    "uncompressedBytes": 38257705,
+    "downloadMs": 4286.700000001118,
+    "gunzipMs": 170.59999999962747
+  },
+  "vad": {
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+    "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+    "compressedBytes": 1936861,
+    "uncompressedBytes": 2204103,
+    "downloadMs": 466.59999999962747,
+    "gunzipMs": 13
+  },
+  "clip": {
+    "sampleRate": 44100,
+    "channels": 2,
+    "durationSeconds": 11,
+    "resampledSamples": 176000
+  },
+  "instantiate": {
+    "ms": 7.900000000372529,
+    "version": 10,
+    "memoryBytes": 1179648
+  },
+  "load": {
+    "ms": 158.7999999988824,
+    "chunkMs": 320,
+    "languages": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "memoryBytes": 94240768
+  },
+  "file": {
+    "cancelled": false,
+    "totalMs": 1601.300000000745,
+    "positionSeconds": 11,
+    "longestCall": {
+      "name": "next",
+      "ms": 790.8999999985099
+    },
+    "longestMs": {
+      "push": 0,
+      "next": 790.8999999985099,
+      "finish": 0.09999999962747097
+    },
+    "text": "And so my fellow Americans. Ask not what your country can do for you. Ask what you can do for your country.",
+    "words": [
+      {
+        "text": "And",
+        "start": 0.48,
+        "end": 0.52
+      },
+      {
+        "text": "so",
+        "start": 0.8,
+        "end": 0.84
+      },
+      {
+        "text": "my",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "text": "fellow",
+        "start": 1.28,
+        "end": 1.6
+      },
+      {
+        "text": "Americans.",
+        "start": 1.6,
+        "end": 2.2
+      },
+      {
+        "text": "Ask",
+        "start": 3.52,
+        "end": 3.8
+      },
+      {
+        "text": "not",
+        "start": 4.32,
+        "end": 4.36
+      },
+      {
+        "text": "what",
+        "start": 5.44,
+        "end": 5.48
+      },
+      {
+        "text": "your",
+        "start": 5.76,
+        "end": 5.8
+      },
+      {
+        "text": "country",
+        "start": 6.08,
+        "end": 6.28
+      },
+      {
+        "text": "can",
+        "start": 6.56,
+        "end": 6.6
+      },
+      {
+        "text": "do",
+        "start": 6.88,
+        "end": 6.92
+      },
+      {
+        "text": "for",
+        "start": 7.2,
+        "end": 7.24
+      },
+      {
+        "text": "you.",
+        "start": 7.52,
+        "end": 7.56
+      },
+      {
+        "text": "Ask",
+        "start": 8.32,
+        "end": 8.52
+      },
+      {
+        "text": "what",
+        "start": 8.8,
+        "end": 8.84
+      },
+      {
+        "text": "you",
+        "start": 9.12,
+        "end": 9.28
+      },
+      {
+        "text": "can",
+        "start": 9.28,
+        "end": 9.44
+      },
+      {
+        "text": "do",
+        "start": 9.44,
+        "end": 9.6
+      },
+      {
+        "text": "for",
+        "start": 9.6,
+        "end": 9.76
+      },
+      {
+        "text": "your",
+        "start": 9.76,
+        "end": 9.92
+      },
+      {
+        "text": "country.",
+        "start": 9.92,
+        "end": 10.52
+      }
+    ],
+    "memoryBytes": 94240768
+  },
+  "live": {
+    "totalMs": 12438,
+    "longestPushMs": 777,
+    "finishMs": 103.59999999962747,
+    "byType": {
+      "partial": {
+        "count": 19,
+        "firstMs": 101.80000000074506,
+        "firstAudioSeconds": 0.1
+      },
+      "eou": {
+        "count": 6,
+        "firstMs": 2764.300000000745,
+        "firstAudioSeconds": 2.5
+      },
+      "commit": {
+        "count": 3,
+        "firstMs": 3100,
+        "firstAudioSeconds": 2.7
+      }
+    },
+    "finalText": "And so my fellow Americans. Ask not what your country can do for you. Ask what you can do for your country.",
+    "events": [
+      {
+        "ms": 101.80000000074506,
+        "audioSeconds": 0.1,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [],
+          "tail": []
+        }
+      },
+      {
+        "ms": 1104.5,
+        "audioSeconds": 0.9,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "And",
+              "start": 0.4,
+              "end": 0.48
+            },
+            {
+              "text": "so",
+              "start": 0.48,
+              "end": 0.52
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 1520.2000000011176,
+        "audioSeconds": 1.3,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "And",
+              "start": 0.44,
+              "end": 0.48
+            },
+            {
+              "text": "so",
+              "start": 0.76,
+              "end": 0.88
+            },
+            {
+              "text": "my",
+              "start": 0.88,
+              "end": 0.92
+            },
+            {
+              "text": "son!",
+              "start": 0.92,
+              "end": 0.96
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 1949.7000000011176,
+        "audioSeconds": 1.7,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "And",
+              "start": 0.44,
+              "end": 0.48
+            },
+            {
+              "text": "so",
+              "start": 0.76,
+              "end": 0.8
+            },
+            {
+              "text": "my",
+              "start": 1.08,
+              "end": 1.24
+            },
+            {
+              "text": "fellow",
+              "start": 1.24,
+              "end": 1.36
+            },
+            {
+              "text": "oppression.",
+              "start": 1.36,
+              "end": 1.4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 2515.800000000745,
+        "audioSeconds": 2.2,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "And",
+              "start": 0.48,
+              "end": 0.52
+            },
+            {
+              "text": "so",
+              "start": 0.8,
+              "end": 0.84
+            },
+            {
+              "text": "my",
+              "start": 1.12,
+              "end": 1.28
+            },
+            {
+              "text": "fellow",
+              "start": 1.28,
+              "end": 1.48
+            },
+            {
+              "text": "American.",
+              "start": 1.76,
+              "end": 1.88
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 2764.300000000745,
+        "audioSeconds": 2.5,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 2.44,
+          "p": 0.887
+        }
+      },
+      {
+        "ms": 3100,
+        "audioSeconds": 2.7,
+        "finish": false,
+        "event": {
+          "type": "commit",
+          "words": [
+            {
+              "text": "And",
+              "start": 0.36,
+              "end": 0.4
+            },
+            {
+              "text": "so",
+              "start": 0.68,
+              "end": 0.72
+            },
+            {
+              "text": "my",
+              "start": 1.16,
+              "end": 1.32
+            },
+            {
+              "text": "fellow",
+              "start": 1.32,
+              "end": 1.52
+            },
+            {
+              "text": "Americans.",
+              "start": 1.8,
+              "end": 2.2
+            }
+          ]
+        }
+      },
+      {
+        "ms": 3100,
+        "audioSeconds": 2.7,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [],
+          "tail": []
+        }
+      },
+      {
+        "ms": 4232,
+        "audioSeconds": 4,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [],
+          "tail": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.44
+            }
+          ]
+        }
+      },
+      {
+        "ms": 4678.60000000149,
+        "audioSeconds": 4.4,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.36,
+              "end": 3.8
+            },
+            {
+              "text": "not.",
+              "start": 3.96,
+              "end": 4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 4835.5,
+        "audioSeconds": 4.6,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 4.6,
+          "p": 0.166
+        }
+      },
+      {
+        "ms": 4835.5,
+        "audioSeconds": 4.6,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.36,
+              "end": 3.8
+            },
+            {
+              "text": "not...",
+              "start": 3.96,
+              "end": 4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 5324.200000001118,
+        "audioSeconds": 4.9,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 4.84,
+          "p": 0.251
+        }
+      },
+      {
+        "ms": 5713.9000000003725,
+        "audioSeconds": 5.5,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not.",
+              "start": 4.2,
+              "end": 4.24
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 6032.4000000003725,
+        "audioSeconds": 6,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not.",
+              "start": 4.2,
+              "end": 4.24
+            }
+          ],
+          "tail": [
+            {
+              "text": "what",
+              "start": 5.32,
+              "end": 5.36
+            }
+          ]
+        }
+      },
+      {
+        "ms": 6482.9000000003725,
+        "audioSeconds": 6.1,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.48,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.28,
+              "end": 4.32
+            },
+            {
+              "text": "what",
+              "start": 5.4,
+              "end": 5.56
+            },
+            {
+              "text": "you",
+              "start": 5.56,
+              "end": 5.68
+            },
+            {
+              "text": "are",
+              "start": 5.68,
+              "end": 5.72
+            },
+            {
+              "text": "cutting.",
+              "start": 5.72,
+              "end": 5.76
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 7271.10000000149,
+        "audioSeconds": 6.8,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.44,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.24,
+              "end": 4.28
+            },
+            {
+              "text": "what",
+              "start": 5.36,
+              "end": 5.4
+            },
+            {
+              "text": "your",
+              "start": 5.68,
+              "end": 5.72
+            },
+            {
+              "text": "country",
+              "start": 6,
+              "end": 6.2
+            },
+            {
+              "text": "can",
+              "start": 6.44,
+              "end": 6.48
+            },
+            {
+              "text": "do.",
+              "start": 6.48,
+              "end": 6.52
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 8363,
+        "audioSeconds": 7.8,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.36,
+              "end": 4.4
+            },
+            {
+              "text": "what",
+              "start": 5.32,
+              "end": 5.36
+            },
+            {
+              "text": "your",
+              "start": 5.8,
+              "end": 5.84
+            },
+            {
+              "text": "country",
+              "start": 6.12,
+              "end": 6.32
+            },
+            {
+              "text": "can",
+              "start": 6.6,
+              "end": 6.64
+            },
+            {
+              "text": "do",
+              "start": 6.92,
+              "end": 6.96
+            },
+            {
+              "text": "for",
+              "start": 7.24,
+              "end": 7.36
+            },
+            {
+              "text": "you.",
+              "start": 7.36,
+              "end": 7.4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 8764.800000000745,
+        "audioSeconds": 7.9,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 7.84,
+          "p": 0.043
+        }
+      },
+      {
+        "ms": 8764.800000000745,
+        "audioSeconds": 7.9,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.36,
+              "end": 4.4
+            },
+            {
+              "text": "what",
+              "start": 5.32,
+              "end": 5.36
+            },
+            {
+              "text": "your",
+              "start": 5.8,
+              "end": 5.84
+            },
+            {
+              "text": "country",
+              "start": 6.12,
+              "end": 6.32
+            },
+            {
+              "text": "can",
+              "start": 6.6,
+              "end": 6.64
+            },
+            {
+              "text": "do",
+              "start": 6.92,
+              "end": 6.96
+            },
+            {
+              "text": "for",
+              "start": 7.24,
+              "end": 7.36
+            },
+            {
+              "text": "you...",
+              "start": 7.36,
+              "end": 7.4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 9191.700000001118,
+        "audioSeconds": 8.1,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 8.08,
+          "p": 0.05
+        }
+      },
+      {
+        "ms": 9227.200000001118,
+        "audioSeconds": 8.3,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.36,
+              "end": 4.4
+            },
+            {
+              "text": "what",
+              "start": 5.32,
+              "end": 5.36
+            },
+            {
+              "text": "your",
+              "start": 5.8,
+              "end": 5.84
+            },
+            {
+              "text": "country",
+              "start": 6.12,
+              "end": 6.32
+            },
+            {
+              "text": "can",
+              "start": 6.6,
+              "end": 6.64
+            },
+            {
+              "text": "do",
+              "start": 6.92,
+              "end": 6.96
+            },
+            {
+              "text": "for",
+              "start": 7.24,
+              "end": 7.36
+            },
+            {
+              "text": "you.",
+              "start": 7.36,
+              "end": 7.4
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 9918,
+        "audioSeconds": 8.9,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.44,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.24,
+              "end": 4.28
+            },
+            {
+              "text": "what",
+              "start": 5.36,
+              "end": 5.4
+            },
+            {
+              "text": "your",
+              "start": 5.84,
+              "end": 5.88
+            },
+            {
+              "text": "country",
+              "start": 6.16,
+              "end": 6.36
+            },
+            {
+              "text": "can",
+              "start": 6.64,
+              "end": 6.68
+            },
+            {
+              "text": "do",
+              "start": 6.96,
+              "end": 7
+            },
+            {
+              "text": "for",
+              "start": 7.28,
+              "end": 7.32
+            },
+            {
+              "text": "you.",
+              "start": 7.6,
+              "end": 7.64
+            },
+            {
+              "text": "Ask",
+              "start": 8.24,
+              "end": 8.52
+            },
+            {
+              "text": "what",
+              "start": 8.52,
+              "end": 8.56
+            },
+            {
+              "text": "you",
+              "start": 8.56,
+              "end": 8.6
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 10853.900000000373,
+        "audioSeconds": 10.1,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [
+            {
+              "text": "Ask",
+              "start": 3.48,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.28,
+              "end": 4.32
+            },
+            {
+              "text": "what",
+              "start": 5.4,
+              "end": 5.44
+            },
+            {
+              "text": "your",
+              "start": 5.72,
+              "end": 5.76
+            },
+            {
+              "text": "country",
+              "start": 6.04,
+              "end": 6.24
+            },
+            {
+              "text": "can",
+              "start": 6.68,
+              "end": 6.84
+            },
+            {
+              "text": "do",
+              "start": 6.84,
+              "end": 6.88
+            },
+            {
+              "text": "for",
+              "start": 7.32,
+              "end": 7.48
+            },
+            {
+              "text": "you.",
+              "start": 7.48,
+              "end": 7.52
+            },
+            {
+              "text": "Ask",
+              "start": 8.28,
+              "end": 8.6
+            },
+            {
+              "text": "what",
+              "start": 8.76,
+              "end": 8.8
+            },
+            {
+              "text": "you",
+              "start": 9.08,
+              "end": 9.24
+            },
+            {
+              "text": "can",
+              "start": 9.24,
+              "end": 9.28
+            },
+            {
+              "text": "do",
+              "start": 9.56,
+              "end": 9.72
+            },
+            {
+              "text": "for",
+              "start": 9.72,
+              "end": 9.76
+            },
+            {
+              "text": "your",
+              "start": 9.76,
+              "end": 9.8
+            },
+            {
+              "text": "country.",
+              "start": 9.8,
+              "end": 9.84
+            }
+          ],
+          "tail": []
+        }
+      },
+      {
+        "ms": 11547.800000000745,
+        "audioSeconds": 10.8,
+        "finish": false,
+        "event": {
+          "type": "eou",
+          "at": 10.76,
+          "p": 0.744
+        }
+      },
+      {
+        "ms": 12334,
+        "audioSeconds": 11,
+        "finish": false,
+        "event": {
+          "type": "commit",
+          "words": [
+            {
+              "text": "Ask",
+              "start": 3.4,
+              "end": 3.8
+            },
+            {
+              "text": "not",
+              "start": 4.2,
+              "end": 4.24
+            },
+            {
+              "text": "what",
+              "start": 5.32,
+              "end": 5.36
+            },
+            {
+              "text": "your",
+              "start": 5.8,
+              "end": 5.84
+            },
+            {
+              "text": "country",
+              "start": 6.12,
+              "end": 6.32
+            },
+            {
+              "text": "can",
+              "start": 6.6,
+              "end": 6.64
+            },
+            {
+              "text": "do",
+              "start": 6.92,
+              "end": 6.96
+            },
+            {
+              "text": "for",
+              "start": 7.24,
+              "end": 7.28
+            },
+            {
+              "text": "you.",
+              "start": 7.56,
+              "end": 7.6
+            }
+          ]
+        }
+      },
+      {
+        "ms": 12334,
+        "audioSeconds": 11,
+        "finish": false,
+        "event": {
+          "type": "commit",
+          "words": [
+            {
+              "text": "Ask",
+              "start": 8.36,
+              "end": 8.56
+            },
+            {
+              "text": "what",
+              "start": 8.84,
+              "end": 9
+            },
+            {
+              "text": "you",
+              "start": 9,
+              "end": 9.04
+            },
+            {
+              "text": "can",
+              "start": 9.32,
+              "end": 9.48
+            },
+            {
+              "text": "do",
+              "start": 9.48,
+              "end": 9.52
+            },
+            {
+              "text": "for",
+              "start": 9.8,
+              "end": 9.96
+            },
+            {
+              "text": "your",
+              "start": 9.96,
+              "end": 10
+            },
+            {
+              "text": "country.",
+              "start": 10.28,
+              "end": 10.48
+            }
+          ]
+        }
+      },
+      {
+        "ms": 12334,
+        "audioSeconds": 11,
+        "finish": false,
+        "event": {
+          "type": "partial",
+          "open": [],
+          "tail": []
+        }
+      }
+    ],
+    "memoryBytes": 94240768
+  },
+  "longFile": {
+    "cancelled": false,
+    "totalMs": 14775,
+    "positionSeconds": 110,
+    "longestCall": {
+      "name": "next",
+      "ms": 1149.9000000003725
+    },
+    "longestMs": {
+      "push": 0.10000000149011612,
+      "next": 1149.9000000003725,
+      "finish": 0.09999999962747097
+    },
+    "memoryBytes": 94240768,
+    "textLength": 1079
+  },
+  "cancelledFile": {
+    "cancelled": true,
+    "totalMs": 753.2999999988824,
+    "positionSeconds": 2.680000066757202,
+    "longestCall": {
+      "name": "next",
+      "ms": 518.8000000007451
+    },
+    "longestMs": {
+      "push": 0,
+      "next": 518.8000000007451
+    },
+    "memoryBytes": 94240768,
+    "textLength": 27,
+    "cancelPostedAfterMs": 504.7999999988824,
+    "cancelToAcknowledgementMs": 250.90000000037253
+  },
+  "fileAfterCancel": {
+    "cancelled": false,
+    "totalMs": 1535.5999999996275,
+    "positionSeconds": 11,
+    "longestCall": {
+      "name": "next",
+      "ms": 763.0999999996275
+    },
+    "longestMs": {
+      "push": 0,
+      "next": 763.0999999996275,
+      "finish": 0
+    },
+    "text": "And so my fellow Americans. Ask not what your country can do for you. Ask what you can do for your country.",
+    "words": [
+      {
+        "text": "And",
+        "start": 0.48,
+        "end": 0.52
+      },
+      {
+        "text": "so",
+        "start": 0.8,
+        "end": 0.84
+      },
+      {
+        "text": "my",
+        "start": 1.12,
+        "end": 1.28
+      },
+      {
+        "text": "fellow",
+        "start": 1.28,
+        "end": 1.6
+      },
+      {
+        "text": "Americans.",
+        "start": 1.6,
+        "end": 2.2
+      },
+      {
+        "text": "Ask",
+        "start": 3.52,
+        "end": 3.8
+      },
+      {
+        "text": "not",
+        "start": 4.32,
+        "end": 4.36
+      },
+      {
+        "text": "what",
+        "start": 5.44,
+        "end": 5.48
+      },
+      {
+        "text": "your",
+        "start": 5.76,
+        "end": 5.8
+      },
+      {
+        "text": "country",
+        "start": 6.08,
+        "end": 6.28
+      },
+      {
+        "text": "can",
+        "start": 6.56,
+        "end": 6.6
+      },
+      {
+        "text": "do",
+        "start": 6.88,
+        "end": 6.92
+      },
+      {
+        "text": "for",
+        "start": 7.2,
+        "end": 7.24
+      },
+      {
+        "text": "you.",
+        "start": 7.52,
+        "end": 7.56
+      },
+      {
+        "text": "Ask",
+        "start": 8.32,
+        "end": 8.52
+      },
+      {
+        "text": "what",
+        "start": 8.8,
+        "end": 8.84
+      },
+      {
+        "text": "you",
+        "start": 9.12,
+        "end": 9.28
+      },
+      {
+        "text": "can",
+        "start": 9.28,
+        "end": 9.44
+      },
+      {
+        "text": "do",
+        "start": 9.44,
+        "end": 9.6
+      },
+      {
+        "text": "for",
+        "start": 9.6,
+        "end": 9.76
+      },
+      {
+        "text": "your",
+        "start": 9.76,
+        "end": 9.92
+      },
+      {
+        "text": "country.",
+        "start": 9.92,
+        "end": 10.52
+      }
+    ],
+    "memoryBytes": 94240768,
+    "textEqualsFirstRun": true
+  },
+  "free": {
+    "ms": 0.40000000037252903,
+    "memoryBytes": 94240768
+  }
+}

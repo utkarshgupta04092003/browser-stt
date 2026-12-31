@@ -1,0 +1,43 @@
+{
+  "name": "@browser-stt/core",
+  "version": "0.1.0",
+  "description": "Offline speech-to-text in the browser: microphone capture, audio conversion and a typed API. No server or API key.",
+  "keywords": [
+    "speech-to-text",
+    "speech-recognition",
+    "stt",
+    "asr",
+    "transcription",
+    "offline",
+    "browser",
+    "webassembly",
+    "tinyasr"
+  ],
+  "license": "Apache-2.0",
+  "author": "Utkarsh Gupta",
+  "homepage": "https://github.com/utkarshgupta04092003/browser-stt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utkarshgupta04092003/browser-stt.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/utkarshgupta04092003/browser-stt/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

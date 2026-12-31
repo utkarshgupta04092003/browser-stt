@@ -1,0 +1,11 @@
+{
+  "name": "tinyasr-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node run.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

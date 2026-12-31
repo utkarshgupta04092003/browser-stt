@@ -1,0 +1,7 @@
+dist
+.next
+spike
+docs/research.md
+tests/fixtures
+pnpm-lock.yaml
+LICENSE

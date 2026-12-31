@@ -1,0 +1,181 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>tinyasr integration</title>
+<script type="importmap">
+  {
+    "imports": {
+      "@browser-stt/core": "/packages/core/dist/index.js",
+      "@browser-stt/tinyasr": "/packages/tinyasr/dist/index.js"
+    }
+  }
+</script>
+<script type="module">
+  import * as core from "@browser-stt/core";
+  import * as tinyasr from "@browser-stt/tinyasr";
+
+  const SAMPLE_RATE = 16000;
+  const CACHE_NAME = "browser-stt-tinyasr-v1";
+
+  const clip = await (await fetch("/tests/fixtures/jfk.flac")).arrayBuffer();
+  const decoder = new OfflineAudioContext(1, 1, SAMPLE_RATE);
+  const decoded = await decoder.decodeAudioData(clip.slice(0));
+  const pcm = decoded.getChannelData(0).slice();
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  let ai;
+
+  async function timed(work) {
+    const startedAt = performance.now();
+    const value = await work();
+    return { value, ms: performance.now() - startedAt };
+  }
+
+  async function freshAI(options) {
+    await ai?.dispose();
+    ai = core.createBrowserSTT({ speech: tinyasr.tinyASR(options) });
+  }
+
+  async function initialize(options) {
+    await freshAI(options);
+    const progress = [];
+    const { ms } = await timed(() =>
+      ai.speech.initialize({ onProgress: (event) => progress.push(event) }),
+    );
+    return { progress, ms };
+  }
+
+  async function initializeFailure(options) {
+    try {
+      await initialize(options);
+    } catch (error) {
+      return error.code;
+    }
+  }
+
+  async function transcribe() {
+    const { value, ms } = await timed(() =>
+      ai.speech.transcribe(new Blob([clip])),
+    );
+    return { text: value.text, words: value.words, ms };
+  }
+
+  async function record(durationMs) {
+    const types = [];
+    const recording = await ai.speech.record({
+      onEvent: (event) => types.push(event.type),
+    });
+    await sleep(durationMs);
+    const { text } = await recording.stop();
+    return { text, types };
+  }
+
+  async function finishMidSpeech(seconds) {
+    const provider = tinyasr.tinyASR();
+    await provider.initialize({});
+    const events = [];
+    const errors = [];
+    const session = await provider.startLive({
+      language: "en",
+      onEvent: (event) => events.push(event),
+      onError: (error) => errors.push(String(error)),
+    });
+    const chunk = SAMPLE_RATE / 10;
+    for (let offset = 0; offset < seconds * SAMPLE_RATE; offset += chunk) {
+      session.push(pcm.slice(offset, offset + chunk));
+    }
+    const { text } = await session.finish();
+    await provider.dispose();
+    const backlog = events.flatMap((event) =>
+      event.type === "backlog" ? [event.seconds] : [],
+    );
+    return { text, backlog, errors };
+  }
+
+  function repeatedClip(repeats) {
+    const samples = new Float32Array(pcm.length * repeats);
+    for (let index = 0; index < repeats; index++) {
+      samples.set(pcm, index * pcm.length);
+    }
+    return { samples, sampleRate: SAMPLE_RATE };
+  }
+
+  let longFile;
+
+  function startLongFile(repeats) {
+    longFile = ai.speech.transcribe(repeatedClip(repeats)).then(
+      () => ({ code: "resolved" }),
+      ({ code, recoverable }) => ({
+        code,
+        recoverable,
+        state: ai.speech.state,
+      }),
+    );
+  }
+
+  async function cancelLongFile(repeats, afterMs) {
+    const controller = new AbortController();
+    let abortedAt;
+    setTimeout(() => {
+      abortedAt = performance.now();
+      controller.abort();
+    }, afterMs);
+    try {
+      await ai.speech.transcribe(repeatedClip(repeats), {
+        signal: controller.signal,
+      });
+      return { code: "resolved" };
+    } catch (error) {
+      return { code: error.code, latencyMs: performance.now() - abortedAt };
+    }
+  }
+
+  async function cached(url) {
+    return (await caches.open(CACHE_NAME)).match(url);
+  }
+
+  async function cachedSha256(url) {
+    const response = await cached(url);
+    if (!response) return null;
+    const bytes = await response.arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(digest, (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
+  }
+
+  async function corruptCached(url) {
+    const response = await cached(url);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    bytes[1000] ^= 1;
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(url, new Response(bytes, { headers: response.headers }));
+  }
+
+  const wavSamples = () => [
+    ...new Array(SAMPLE_RATE).fill(0),
+    ...Array.from(pcm, (sample) =>
+      Math.round(Math.max(-1, Math.min(1, sample)) * 32767),
+    ),
+  ];
+
+  window.core = core;
+  window.tinyasr = tinyasr;
+  window.clip = clip;
+  window.harness = {
+    sampleRate: SAMPLE_RATE,
+    wavSamples,
+    initialize,
+    initializeFailure,
+    transcribe,
+    record,
+    finishMidSpeech,
+    cancelLongFile,
+    startLongFile,
+    longFileOutcome: () => longFile,
+    reinitialize: () => ai.speech.initialize(),
+    cachedSha256,
+    corruptCached,
+    dispose: () => ai?.dispose(),
+  };
+</script>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Speech to text</title>
+  </head>
+  <body>
+    <label>
+      Audio file
+      <input id="file" type="file" accept="audio/*" />
+    </label>
+    <p id="status" role="status"></p>
+    <p id="transcript"></p>
+
+    <script type="module">
+      import { createBrowserSTT } from "@browser-stt/core";
+      import { tinyASR } from "@browser-stt/tinyasr";
+
+      const ai = createBrowserSTT({ speech: tinyASR({ language: "en" }) });
+      const input = document.querySelector("#file");
+      const status = document.querySelector("#status");
+      const transcript = document.querySelector("#transcript");
+
+      input.addEventListener("change", async () => {
+        const [file] = input.files;
+        if (!file) return;
+        input.disabled = true;
+        try {
+          status.textContent = "Loading model";
+          await ai.speech.initialize();
+          status.textContent = "Transcribing";
+          const { text } = await ai.speech.transcribe(file);
+          transcript.textContent = text;
+          status.textContent = "Done";
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          input.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
